@@ -87,7 +87,9 @@ s32 Swi_Handler(u32 arg0, u32 arg1, u32 arg2, u32 arg3)
 	switch (arg0) {
 	/** Add SWI handler **/
 	case 0: {
-		SwiTable[arg1]= (void *)arg2;
+		/* Check index */
+		if (arg1 < 256)
+			SwiTable[arg1]= (void *)arg2;
 		break;
 	}
 	

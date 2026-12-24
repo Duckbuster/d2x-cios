@@ -89,7 +89,7 @@ static s32 __Frag_Get(FragList *ff, u32 offset, u32 count,
 	// optimize seek inside frag list
 	// jump to a precalculated index
 	idx_off = offset >> IDX_SHIFT;
-	if (idx_off > MAX_IDX)
+	if (idx_off >= MAX_IDX)
 		idx_off = MAX_IDX - 1;
 
 	start_idx = frag_idx[idx_off];
@@ -270,6 +270,13 @@ s32 Frag_Init(u32 device, void *fraglist, s32 size)
 		memset(frag_list, 0, sizeof(FragList));
 		memcpy(frag_list, fraglist, size);
 		os_sync_after_write(fraglist, size);
+	}
+
+	/* Check fragment count */
+	if (frag_list->num > FRAG_MAX) {
+		DI_Free(sector_buf);
+		sector_buf = NULL;
+		return -6;
 	}
 
 	/* Optimize fraglist access */

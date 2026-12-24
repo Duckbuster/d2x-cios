@@ -136,6 +136,10 @@ s32 Debug_GetBuffer(char *outbuf, u32 size)
 {
 	u32 len;
 
+	/* Check size */
+	if (!size)
+		return 0;
+
 	/* Buffer length */
 	len = strlen(buffer);
 

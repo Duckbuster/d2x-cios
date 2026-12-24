@@ -445,6 +445,10 @@ s32 FAT_ReadDir(const char *dirpath, char *outbuf, u32 buflen, u32 *outlen, u32 
 			len = strnlen(name, _MAX_LFN);
 		}
 
+		/* Skip entries that don't fit in the output buffer */
+		if (buffer && (pos + len + 1 > buflen))
+			continue;
+
 		/* Copy entry */
 		if (buffer) {
 			char *ptr = buffer + pos;

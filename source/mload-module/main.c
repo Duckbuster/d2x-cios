@@ -170,7 +170,7 @@ static s32 __MLoad_Ioctlv(u32 cmd, ioctlv *vector, u32 inlen, u32 iolen)
 		u32   len    = *(u32 *)vector[0].len;
 
 		/* Get debug buffer */
-		ret = Debug_GetBuffer(buffer, len-1);
+		ret = Debug_GetBuffer(buffer, len ? len-1 : 0);
 #else
 		ret = 0;
 #endif
@@ -343,6 +343,8 @@ int main(void)
 
 			/* Update offset */
 			offset += len;
+
+			break;
 		}
 
 		case IOS_WRITE: {
@@ -355,6 +357,8 @@ int main(void)
 
 			/* Update offset */
 			offset += len;
+
+			break;
 		}
 
 		case IOS_SEEK: {

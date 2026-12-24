@@ -73,7 +73,7 @@ s32 __FAT_Ioctl(s32 fd, u32 cmd, void *inbuf, u32 inlen, void *iobuf, u32 iolen)
 			if (len < 192) {
 				strcpy(emuNandPath, path);
 				emuNandPathLen = len;
-				if(emuNandPath[len] != '/') {
+				if(emuNandPath[len] != '/' && len + 1 < sizeof(emuNandPath)) {
 					emuNandPath[len]   = '/';
 					emuNandPath[len+1] = '\0';
 					emuNandPathLen++;
@@ -422,6 +422,12 @@ int main(void)
 
 			if (*devpath == '$') {
 				char path[256];
+
+				/* Check that the escaped path fits */
+				if (emuNandPathLen + FAT_EscapeLen(devpath+1) + 1 > sizeof(path)) {
+					ret = IPC_EINVAL;
+					break;
+				}
 
 				/* Build absolute path to emu nand */
 				strcpy(path, emuNandPath);

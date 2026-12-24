@@ -29,6 +29,7 @@
 
 /* Prototypes */
 void FAT_Escape(char *dst, const char *src);
+u32  FAT_EscapeLen(const char *src);
 s32  FAT_Unescape(char *path);
 
 #endif

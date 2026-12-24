@@ -57,6 +57,30 @@ void FAT_Escape(char *dst, const char *src)
 }
 
 /*
+ * Return the length of the escaped version of src (excluding the null).
+ * NOTE: the special character set must match FAT_Escape().
+ */
+u32 FAT_EscapeLen(const char *src)
+{
+	u32 len = 0;
+	char c;
+
+	while ((c = *(src++)) != '\0') {
+		switch (c) {
+		case '"': case '*': case ':': case '<':
+		case '>': case '?': case '|':
+			len += 4;
+			break;
+		default:
+			len += 1;
+			break;
+		}
+	}
+
+	return len;
+}
+
+/*
  * Unescape in place and return the length of the unescaped path
  */
 s32 FAT_Unescape(char *path)
